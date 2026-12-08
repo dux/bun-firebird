@@ -1,0 +1,25 @@
+# Test servers for the integration tests: Firebird 3 on 3053, Firebird 5 on 3055, data in tmpfs.
+# Firebird 3 has no arm64 image; Docker runs the amd64 one under emulation.
+
+x-firebird: &firebird
+  environment:
+    FIREBIRD_ROOT_PASSWORD: masterkey
+    FIREBIRD_USER: bun
+    FIREBIRD_PASSWORD: bun
+    FIREBIRD_DATABASE: test.fdb
+    FIREBIRD_DATABASE_DEFAULT_CHARSET: UTF8
+  tmpfs:
+    - /var/lib/firebird/data
+
+services:
+  firebird3:
+    <<: *firebird
+    image: firebirdsql/firebird:3
+    platform: linux/amd64
+    ports:
+      - "3053:3050"
+  firebird5:
+    <<: *firebird
+    image: firebirdsql/firebird:5
+    ports:
+      - "3055:3050"
